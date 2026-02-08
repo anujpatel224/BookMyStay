@@ -1,8 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { generateHotel, Room } from '@/utils/hotelManager';
 
-const DB_PATH = path.join(process.cwd(), 'data', 'hotel.json');
+const DB_PATH = process.env.NODE_ENV === 'development' 
+    ? path.join(process.cwd(), 'data', 'hotel.json')
+    : path.join(os.tmpdir(), 'hotel.json');
 
 if (!fs.existsSync(DB_PATH)) {
     const dir = path.dirname(DB_PATH);
